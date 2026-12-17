@@ -1,0 +1,10 @@
+.vs/
+*.suo
+*.user
+*.bak
+*.mdf
+*.ldf
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
