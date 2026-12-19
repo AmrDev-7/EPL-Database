@@ -1,8 +1,8 @@
-/* ==========================================================
+﻿/* ==========================================================
    EPL_DB  |  Data File : 05_data_played_for.sql
    Part    : Player Career
    Tables  : Played_For
-   Rules   : IDs from IDs.md  |  text as N'...'  |  dates 'YYYY-MM-DD'
+   Rules   : IDs from IDs.md  |  text as '...' (no N, no accents)  |  dates 'YYYY-MM-DD'
              Premier League stats only  |  NULL for unknown values
    ========================================================== */
 USE EPL_DB;

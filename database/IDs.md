@@ -1,6 +1,6 @@
-# Fixed IDs — EPL_DB
+﻿# Fixed IDs — EPL_DB
 
-Do not change these IDs. New rows start after the last ID (Manager 21, Player 51, ...) — tell the Team Lead first.
+Do not change these IDs. Names are written WITHOUT accents (columns are VARCHAR). N'Golo is written 'N''Golo' in SQL. New rows start after the last ID (Manager 21, Player 51, ...) — tell the Team Lead first.
 
 ## Teams (Stadium_ID = Team_ID)
 
@@ -32,14 +32,14 @@ Do not change these IDs. New rows start after the last ID (Manager 21, Player 51
 | ID | Manager |
 |---|---|
 | 1 | Alex Ferguson |
-| 2 | Arsène Wenger |
-| 3 | José Mourinho |
+| 2 | Arsene Wenger |
+| 3 | Jose Mourinho |
 | 4 | Pep Guardiola |
-| 5 | Jürgen Klopp |
+| 5 | Jurgen Klopp |
 | 6 | Carlo Ancelotti |
 | 7 | Claudio Ranieri |
 | 8 | Kenny Dalglish |
-| 9 | Rafael Benítez |
+| 9 | Rafael Benitez |
 | 10 | Mikel Arteta |
 | 11 | Antonio Conte |
 | 12 | Mauricio Pochettino |
@@ -62,7 +62,7 @@ New managers start at 21.
 | 2 | Harry Kane |
 | 3 | Wayne Rooney |
 | 4 | Andy Cole |
-| 5 | Sergio Agüero |
+| 5 | Sergio Aguero |
 | 6 | Frank Lampard |
 | 7 | Thierry Henry |
 | 8 | Robbie Fowler |
@@ -81,7 +81,7 @@ New managers start at 21.
 | 21 | Ryan Giggs |
 | 22 | Paul Scholes |
 | 23 | Kevin De Bruyne |
-| 24 | Cesc Fàbregas |
+| 24 | Cesc Fabregas |
 | 25 | David Beckham |
 | 26 | Cristiano Ronaldo |
 | 27 | Dennis Bergkamp |
@@ -91,18 +91,18 @@ New managers start at 21.
 | 31 | Rio Ferdinand |
 | 32 | Virgil van Dijk |
 | 33 | Ashley Cole |
-| 34 | Petr Čech |
+| 34 | Petr Cech |
 | 35 | Peter Schmeichel |
 | 36 | David de Gea |
 | 37 | Gareth Bale |
-| 38 | Luis Suárez |
+| 38 | Luis Suarez |
 | 39 | Fernando Torres |
 | 40 | Bukayo Saka |
 | 41 | Bruno Fernandes |
 | 42 | Riyad Mahrez |
-| 43 | N'Golo Kanté |
+| 43 | N'Golo Kante |
 | 44 | Eden Hazard |
-| 45 | Yaya Touré |
+| 45 | Yaya Toure |
 | 46 | Dimitar Berbatov |
 | 47 | Nicolas Anelka |
 | 48 | Romelu Lukaku |

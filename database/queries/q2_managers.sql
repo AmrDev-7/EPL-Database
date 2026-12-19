@@ -1,8 +1,9 @@
-/* ==========================================================
+﻿/* ==========================================================
    EPL_DB  |  Queries File : q2_managers.sql
    Part    : Managers
    Run each query alone: select it, then press F5.
-   UPDATE / DELETE must be inside BEGIN TRAN ... ROLLBACK.
+   UPDATE / DELETE are written normally. Run run_all.sql to restore the data.
+   Use only SQL features taught in the lectures and labs.
    ========================================================== */
 USE EPL_DB;
 GO

@@ -1,8 +1,9 @@
-/* ==========================================================
+﻿/* ==========================================================
    EPL_DB  |  Queries File : q4_played_for.sql
    Part    : Player Career
    Run each query alone: select it, then press F5.
-   UPDATE / DELETE must be inside BEGIN TRAN ... ROLLBACK.
+   UPDATE / DELETE are written normally. Run run_all.sql to restore the data.
+   Use only SQL features taught in the lectures and labs.
    ========================================================== */
 USE EPL_DB;
 GO
@@ -15,7 +16,7 @@ GO
 -- (write here)
 
 
--- Q3 (Transaction, rolled back): Transfer: close current spell, insert new spell, update Player.Current_Team_ID
+-- Q3 (UPDATE + INSERT + UPDATE): Transfer: close current spell, insert new spell, update Player.Current_Team_ID
 -- (write here)
 
 

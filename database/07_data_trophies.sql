@@ -1,8 +1,8 @@
-/* ==========================================================
+﻿/* ==========================================================
    EPL_DB  |  Data File : 07_data_trophies.sql
    Part    : Club Trophies
    Tables  : Trophy, Wins_Trophy, Wins_Trophy_Years
-   Rules   : IDs from IDs.md  |  text as N'...'  |  dates 'YYYY-MM-DD'
+   Rules   : IDs from IDs.md  |  text as '...' (no N, no accents)  |  dates 'YYYY-MM-DD'
              Premier League stats only  |  NULL for unknown values
    ========================================================== */
 USE EPL_DB;
@@ -11,11 +11,11 @@ GO
 -- ===================== Part A: Data =====================
 -- Trophy: fixed 5 rows (copy as is)
 -- INSERT INTO Trophy (Trophy_ID, Trophy_Name, Category) VALUES
--- (1, N'Premier League',        N'League'),
--- (2, N'FA Cup',                N'Domestic Cup'),
--- (3, N'EFL Cup',               N'Domestic Cup'),
--- (4, N'Community Shield',      N'Super Cup'),
--- (5, N'UEFA Champions League', N'European');
+-- (1, 'Premier League',        'League'),
+-- (2, 'FA Cup',                'Domestic Cup'),
+-- (3, 'EFL Cup',               'Domestic Cup'),
+-- (4, 'Community Shield',      'Super Cup'),
+-- (5, 'UEFA Champions League', 'European');
 -- GO
 
 -- Wins_Trophy (Team_ID, Trophy_ID, Number_Of_Titles)

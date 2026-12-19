@@ -1,8 +1,8 @@
-/* ==========================================================
+﻿/* ==========================================================
    EPL_DB  |  Data File : 03_data_managers.sql
    Part    : Managers
    Tables  : Manager, Managed (+ UPDATE Team.Current_Manager_ID)
-   Rules   : IDs from IDs.md  |  text as N'...'  |  dates 'YYYY-MM-DD'
+   Rules   : IDs from IDs.md  |  text as '...' (no N, no accents)  |  dates 'YYYY-MM-DD'
              Premier League stats only  |  NULL for unknown values
    ========================================================== */
 USE EPL_DB;
@@ -13,7 +13,7 @@ GO
 --          Total_Matches_Managed, Total_Wins, Image_URL)               -- 20 rows (IDs 1-20)
 -- INSERT INTO Manager (Manager_ID, First_Name, Last_Name, Nationality, Birth_Date,
 --                      Total_Matches_Managed, Total_Wins, Image_URL) VALUES
--- (1, N'Alex', N'Ferguson', N'Scotland', '1941-12-31', ..., ..., NULL),
+-- (1, 'Alex', 'Ferguson', 'Scotland', '1941-12-31', ..., ..., NULL),
 -- ...;
 -- GO
 
