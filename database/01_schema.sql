@@ -103,10 +103,20 @@ CREATE TABLE Player (
     Total_Career_Assists  INT            NOT NULL CONSTRAINT DF_Player_Assists DEFAULT 0,
     Image_URL             VARCHAR(300)  NULL,
     Current_Team_ID       INT            NULL,
+	Overall_Rating        INT            NULL,          -- for Build Your Squad / 1v1 (website)
+    Detailed_Position     VARCHAR(3)     NULL,          -- GK, LB, CB, RB, CM, CAM, LW, ST, RW
     CONSTRAINT PK_Player              PRIMARY KEY (Player_ID),
     CONSTRAINT CK_Player_Position     CHECK (Position IN ('Goalkeeper', 'Defender', 'Midfielder', 'Forward')),
     CONSTRAINT CK_Player_Market_Value CHECK (Market_Value >= 0),
     CONSTRAINT CK_Player_Stats        CHECK (Total_Matches_Played >= 0 AND Total_Career_Goals >= 0 AND Total_Career_Assists >= 0),
+	CONSTRAINT CK_Player_Rating       CHECK (Overall_Rating BETWEEN 1 AND 99),
+    CONSTRAINT CK_Player_DetailedPos  CHECK (Detailed_Position IN ('GK','LB','CB','RB','CM','CAM','LW','ST','RW')),
+    CONSTRAINT CK_Player_PosMatch     CHECK (
+           (Position = 'Goalkeeper' AND Detailed_Position = 'GK')
+        OR (Position = 'Defender'   AND Detailed_Position IN ('LB','CB','RB'))
+        OR (Position = 'Midfielder' AND Detailed_Position IN ('CM','CAM'))
+        OR (Position = 'Forward'    AND Detailed_Position IN ('LW','ST','RW'))
+    ),
     CONSTRAINT FK_Player_Team         FOREIGN KEY (Current_Team_ID) REFERENCES Team (Team_ID)
 );
 GO
