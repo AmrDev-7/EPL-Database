@@ -43,7 +43,7 @@ GO
 /* ----------------------------------------------------------
    3) Team
    Has_Home (1:1)  -> Stadium_ID         FK + UNIQUE
-   Manages  (1:1)  -> Current_Manager_ID FK + filtered UNIQUE (NULL allowed)
+   Manages  (1:1)  -> Current_Manager_ID FK (NULL allowed)
    Derived (not stored): Total_Titles
    ---------------------------------------------------------- */
 CREATE TABLE Team (
@@ -57,18 +57,12 @@ CREATE TABLE Team (
     CONSTRAINT PK_Team            PRIMARY KEY (Team_ID),
     CONSTRAINT UQ_Team_Name       UNIQUE (Team_Name),
     CONSTRAINT UQ_Team_Stadium    UNIQUE (Stadium_ID),
-    CONSTRAINT CK_Team_Founded    CHECK (Founded_Year BETWEEN 1850 AND YEAR(GETDATE())),
+    CONSTRAINT CK_Team_Founded    CHECK (Founded_Year BETWEEN 1850 AND 2026),
     CONSTRAINT FK_Team_Stadium    FOREIGN KEY (Stadium_ID)         REFERENCES Stadium (Stadium_ID),
     CONSTRAINT FK_Team_Manager    FOREIGN KEY (Current_Manager_ID) REFERENCES Manager (Manager_ID)
 );
 GO
 
--- A normal UNIQUE allows only ONE NULL, so we use a filtered unique index:
--- one manager can be the current manager of only one team, and many teams may have NULL.
-CREATE UNIQUE INDEX UQ_Team_Current_Manager
-    ON Team (Current_Manager_ID)
-    WHERE Current_Manager_ID IS NOT NULL;
-GO
 
 /* ----------------------------------------------------------
    4) Users   (named Users because USER is a reserved word)
@@ -79,14 +73,14 @@ CREATE TABLE Users (
     Username           VARCHAR(50)   NOT NULL,
     Email              VARCHAR(100)  NOT NULL,
     Password           VARCHAR(255)  NOT NULL,
-    Role               VARCHAR(10)   NOT NULL CONSTRAINT DF_Users_Role    DEFAULT N'Fan',
-    Registration_Date  DATE           NOT NULL CONSTRAINT DF_Users_RegDate DEFAULT CAST(GETDATE() AS DATE),
+    Role               VARCHAR(10)   NOT NULL CONSTRAINT DF_Users_Role    DEFAULT 'Fan',
+    Registration_Date  DATE           NOT NULL CONSTRAINT DF_Users_RegDate DEFAULT GETDATE(),
     Favorite_Team_ID   INT            NOT NULL,
     CONSTRAINT PK_Users           PRIMARY KEY (User_ID),
     CONSTRAINT UQ_Users_Username  UNIQUE (Username),
     CONSTRAINT UQ_Users_Email     UNIQUE (Email),
     CONSTRAINT CK_Users_Email     CHECK (Email LIKE '%_@_%._%'),
-    CONSTRAINT CK_Users_Role      CHECK (Role IN (N'Admin', N'Fan')),
+    CONSTRAINT CK_Users_Role      CHECK (Role IN ('Admin', 'Fan')),
     CONSTRAINT FK_Users_Team      FOREIGN KEY (Favorite_Team_ID) REFERENCES Team (Team_ID)
 );
 GO
@@ -110,7 +104,7 @@ CREATE TABLE Player (
     Image_URL             VARCHAR(300)  NULL,
     Current_Team_ID       INT            NULL,
     CONSTRAINT PK_Player              PRIMARY KEY (Player_ID),
-    CONSTRAINT CK_Player_Position     CHECK (Position IN (N'Goalkeeper', N'Defender', N'Midfielder', N'Forward')),
+    CONSTRAINT CK_Player_Position     CHECK (Position IN ('Goalkeeper', 'Defender', 'Midfielder', 'Forward')),
     CONSTRAINT CK_Player_Market_Value CHECK (Market_Value >= 0),
     CONSTRAINT CK_Player_Stats        CHECK (Total_Matches_Played >= 0 AND Total_Career_Goals >= 0 AND Total_Career_Assists >= 0),
     CONSTRAINT FK_Player_Team         FOREIGN KEY (Current_Team_ID) REFERENCES Team (Team_ID)
@@ -164,7 +158,7 @@ CREATE TABLE Player_Award (
     Award_Type  VARCHAR(30)   NOT NULL,
     CONSTRAINT PK_Player_Award    PRIMARY KEY (Award_ID),
     CONSTRAINT UQ_Award_Name      UNIQUE (Award_Name),
-    CONSTRAINT CK_Award_Type      CHECK (Award_Type IN (N'Scoring', N'Overall', N'Playmaking', N'Goalkeeping', N'Young Player'))
+    CONSTRAINT CK_Award_Type      CHECK (Award_Type IN ('Scoring', 'Overall', 'Playmaking', 'Goalkeeping', 'Young Player'))
 );
 GO
 
@@ -193,7 +187,7 @@ CREATE TABLE Wins_Award_Years (
     CONSTRAINT PK_Wins_Award_Years   PRIMARY KEY (Player_ID, Award_ID, Year_Won),
     CONSTRAINT FK_AwardYears_Wins    FOREIGN KEY (Player_ID, Award_ID)
                                      REFERENCES Wins_Award (Player_ID, Award_ID) ON DELETE CASCADE,
-    CONSTRAINT CK_AwardYears_Year    CHECK (Year_Won BETWEEN 1993 AND YEAR(GETDATE()))
+    CONSTRAINT CK_AwardYears_Year    CHECK (Year_Won BETWEEN 1993 AND 2026)
 );
 GO
 
@@ -206,7 +200,7 @@ CREATE TABLE Trophy (
     Category     VARCHAR(30)   NOT NULL,
     CONSTRAINT PK_Trophy          PRIMARY KEY (Trophy_ID),
     CONSTRAINT UQ_Trophy_Name     UNIQUE (Trophy_Name),
-    CONSTRAINT CK_Trophy_Category CHECK (Category IN (N'League', N'Domestic Cup', N'Super Cup', N'European'))
+    CONSTRAINT CK_Trophy_Category CHECK (Category IN ('League', 'Domestic Cup', 'Super Cup', 'European'))
 );
 GO
 
@@ -234,7 +228,7 @@ CREATE TABLE Wins_Trophy_Years (
     CONSTRAINT PK_Wins_Trophy_Years  PRIMARY KEY (Team_ID, Trophy_ID, Year_Won),
     CONSTRAINT FK_TrophyYears_Wins   FOREIGN KEY (Team_ID, Trophy_ID)
                                      REFERENCES Wins_Trophy (Team_ID, Trophy_ID) ON DELETE CASCADE,
-    CONSTRAINT CK_TrophyYears_Year   CHECK (Year_Won BETWEEN 1993 AND YEAR(GETDATE()))
+    CONSTRAINT CK_TrophyYears_Year   CHECK (Year_Won BETWEEN 1993 AND 2026)
 );
 GO
 

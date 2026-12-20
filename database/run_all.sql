@@ -1,10 +1,3 @@
-/* ==========================================================
-   EPL_DB  |  run_all.sql   --  builds the whole database
-   HOW TO RUN (SSMS):
-     1) Query menu  ->  SQLCMD Mode   (must be ON)
-     2) Press F5
-   The path below must match where you cloned the repository.
-   ========================================================== */
 :setvar path "C:\EPL\EPL-Database\database"
 :on error exit
 
