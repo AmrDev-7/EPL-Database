@@ -12,8 +12,8 @@ GO
    ---------------------------------------------------------- */
 CREATE TABLE Stadium (
     Stadium_ID      INT            NOT NULL,
-    Stadium_Name    NVARCHAR(100)  NOT NULL,
-    City            NVARCHAR(50)   NOT NULL,
+    Stadium_Name    VARCHAR(100)  NOT NULL,
+    City            VARCHAR(50)   NOT NULL,
     Capacity        INT            NOT NULL,
     CONSTRAINT PK_Stadium          PRIMARY KEY (Stadium_ID),
     CONSTRAINT UQ_Stadium_Name     UNIQUE (Stadium_Name),
@@ -27,13 +27,13 @@ GO
    ---------------------------------------------------------- */
 CREATE TABLE Manager (
     Manager_ID             INT            NOT NULL,
-    First_Name             NVARCHAR(50)   NOT NULL,
-    Last_Name              NVARCHAR(50)   NOT NULL,
-    Nationality            NVARCHAR(50)   NOT NULL,
+    First_Name             VARCHAR(50)   NOT NULL,
+    Last_Name              VARCHAR(50)   NOT NULL,
+    Nationality            VARCHAR(50)   NOT NULL,
     Birth_Date             DATE           NOT NULL,
     Total_Matches_Managed  INT            NOT NULL CONSTRAINT DF_Manager_Matches DEFAULT 0,
     Total_Wins             INT            NOT NULL CONSTRAINT DF_Manager_Wins    DEFAULT 0,
-    Image_URL              NVARCHAR(300)  NULL,
+    Image_URL              VARCHAR(300)  NULL,
     CONSTRAINT PK_Manager         PRIMARY KEY (Manager_ID),
     CONSTRAINT CK_Manager_Stats   CHECK (Total_Matches_Managed >= 0 AND Total_Wins >= 0),
     CONSTRAINT CK_Manager_Wins    CHECK (Total_Wins <= Total_Matches_Managed)
@@ -48,10 +48,10 @@ GO
    ---------------------------------------------------------- */
 CREATE TABLE Team (
     Team_ID             INT            NOT NULL,
-    Team_Name           NVARCHAR(100)  NOT NULL,
-    City                NVARCHAR(50)   NOT NULL,
+    Team_Name           VARCHAR(100)  NOT NULL,
+    City                VARCHAR(50)   NOT NULL,
     Founded_Year        INT            NULL,
-    Club_Logo_URL       NVARCHAR(300)  NULL,
+    Club_Logo_URL       VARCHAR(300)  NULL,
     Stadium_ID          INT            NOT NULL,
     Current_Manager_ID  INT            NULL,
     CONSTRAINT PK_Team            PRIMARY KEY (Team_ID),
@@ -76,10 +76,10 @@ GO
    ---------------------------------------------------------- */
 CREATE TABLE Users (
     User_ID            INT            IDENTITY(1,1) NOT NULL,
-    Username           NVARCHAR(50)   NOT NULL,
-    Email              NVARCHAR(100)  NOT NULL,
-    Password           NVARCHAR(255)  NOT NULL,
-    Role               NVARCHAR(10)   NOT NULL CONSTRAINT DF_Users_Role    DEFAULT N'Fan',
+    Username           VARCHAR(50)   NOT NULL,
+    Email              VARCHAR(100)  NOT NULL,
+    Password           VARCHAR(255)  NOT NULL,
+    Role               VARCHAR(10)   NOT NULL CONSTRAINT DF_Users_Role    DEFAULT N'Fan',
     Registration_Date  DATE           NOT NULL CONSTRAINT DF_Users_RegDate DEFAULT CAST(GETDATE() AS DATE),
     Favorite_Team_ID   INT            NOT NULL,
     CONSTRAINT PK_Users           PRIMARY KEY (User_ID),
@@ -98,16 +98,16 @@ GO
    ---------------------------------------------------------- */
 CREATE TABLE Player (
     Player_ID             INT            NOT NULL,
-    First_Name            NVARCHAR(50)   NOT NULL,
-    Last_Name             NVARCHAR(50)   NOT NULL,
-    Nationality           NVARCHAR(50)   NOT NULL,
-    Position              NVARCHAR(20)   NOT NULL,
+    First_Name            VARCHAR(50)   NOT NULL,
+    Last_Name             VARCHAR(50)   NOT NULL,
+    Nationality           VARCHAR(50)   NOT NULL,
+    Position              VARCHAR(20)   NOT NULL,
     Birth_Date            DATE           NOT NULL,
     Market_Value          DECIMAL(6,2)   NULL,          -- in million EUR, NULL for retired players
     Total_Matches_Played  INT            NOT NULL CONSTRAINT DF_Player_Matches DEFAULT 0,
     Total_Career_Goals    INT            NOT NULL CONSTRAINT DF_Player_Goals   DEFAULT 0,
     Total_Career_Assists  INT            NOT NULL CONSTRAINT DF_Player_Assists DEFAULT 0,
-    Image_URL             NVARCHAR(300)  NULL,
+    Image_URL             VARCHAR(300)  NULL,
     Current_Team_ID       INT            NULL,
     CONSTRAINT PK_Player              PRIMARY KEY (Player_ID),
     CONSTRAINT CK_Player_Position     CHECK (Position IN (N'Goalkeeper', N'Defender', N'Midfielder', N'Forward')),
@@ -160,8 +160,8 @@ GO
    ---------------------------------------------------------- */
 CREATE TABLE Player_Award (
     Award_ID    INT            NOT NULL,
-    Award_Name  NVARCHAR(100)  NOT NULL,
-    Award_Type  NVARCHAR(30)   NOT NULL,
+    Award_Name  VARCHAR(100)  NOT NULL,
+    Award_Type  VARCHAR(30)   NOT NULL,
     CONSTRAINT PK_Player_Award    PRIMARY KEY (Award_ID),
     CONSTRAINT UQ_Award_Name      UNIQUE (Award_Name),
     CONSTRAINT CK_Award_Type      CHECK (Award_Type IN (N'Scoring', N'Overall', N'Playmaking', N'Goalkeeping', N'Young Player'))
@@ -202,8 +202,8 @@ GO
    ---------------------------------------------------------- */
 CREATE TABLE Trophy (
     Trophy_ID    INT            NOT NULL,
-    Trophy_Name  NVARCHAR(100)  NOT NULL,
-    Category     NVARCHAR(30)   NOT NULL,
+    Trophy_Name  VARCHAR(100)  NOT NULL,
+    Category     VARCHAR(30)   NOT NULL,
     CONSTRAINT PK_Trophy          PRIMARY KEY (Trophy_ID),
     CONSTRAINT UQ_Trophy_Name     UNIQUE (Trophy_Name),
     CONSTRAINT CK_Trophy_Category CHECK (Category IN (N'League', N'Domestic Cup', N'Super Cup', N'European'))

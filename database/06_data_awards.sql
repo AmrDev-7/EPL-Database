@@ -9,14 +9,18 @@ USE EPL_DB;
 GO
 
 -- ===================== Part A: Data =====================
--- Player_Award: fixed 6 rows (copy as is)
+-- Player_Award: fixed 10 rows (copy as is) -- grading needs 10+ rows in every table
 -- INSERT INTO Player_Award (Award_ID, Award_Name, Award_Type) VALUES
 -- (1, 'Golden Boot',                'Scoring'),
 -- (2, 'Player of the Season',       'Overall'),
 -- (3, 'Playmaker of the Season',    'Playmaking'),
 -- (4, 'Golden Glove',               'Goalkeeping'),
 -- (5, 'Young Player of the Season', 'Young Player'),
--- (6, 'Goal of the Season',         'Scoring');
+-- (6, 'Goal of the Season',         'Scoring'),
+-- (7, 'PFA Players'' Player of the Year', 'Overall'),
+-- (8, 'PFA Young Player of the Year',    'Young Player'),
+-- (9, 'FWA Footballer of the Year',      'Overall'),
+-- (10, 'Save of the Season',            'Goalkeeping');
 -- GO
 
 -- Wins_Award (Player_ID, Award_ID, Times_Won)                  -- 35+ rows

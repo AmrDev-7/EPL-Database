@@ -1,6 +1,6 @@
 ﻿# Fixed IDs — EPL_DB
 
-Do not change these IDs. Names are written WITHOUT accents (columns are VARCHAR). N'Golo is written 'N''Golo' in SQL. New rows start after the last ID (Manager 21, Player 51, ...) — tell the Team Lead first.
+Do not change these IDs. Grading rule: EVERY table must have at least 10 rows. Names are written WITHOUT accents (columns are VARCHAR). N'Golo is written 'N''Golo' in SQL. New rows start after the last ID (Manager 21, Player 51, ...) — tell the Team Lead first.
 
 ## Teams (Stadium_ID = Team_ID)
 
@@ -121,6 +121,10 @@ New players start at 51.
 | 4 | Golden Glove | Goalkeeping |
 | 5 | Young Player of the Season | Young Player |
 | 6 | Goal of the Season | Scoring |
+| 7 | PFA Players' Player of the Year | Overall |
+| 8 | PFA Young Player of the Year | Young Player |
+| 9 | FWA Footballer of the Year | Overall |
+| 10 | Save of the Season | Goalkeeping |
 
 ## Trophies
 
@@ -131,3 +135,8 @@ New players start at 51.
 | 3 | EFL Cup | Domestic Cup |
 | 4 | Community Shield | Super Cup |
 | 5 | UEFA Champions League | European |
+| 6 | UEFA Europa League | European |
+| 7 | UEFA Super Cup | Super Cup |
+| 8 | UEFA Conference League | European |
+| 9 | UEFA Cup Winners' Cup | European |
+| 10 | EFL Championship | League |
