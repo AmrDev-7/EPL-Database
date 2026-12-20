@@ -108,8 +108,20 @@ New managers start at 21.
 | 48 | Romelu Lukaku |
 | 49 | Darren Bent |
 | 50 | Ian Wright |
+| 51 | Alisson Becker (GK) |
+| 52 | Andrew Robertson (LB) |
+| 53 | Patrice Evra (LB) |
+| 54 | Leighton Baines (LB) |
+| 55 | Vincent Kompany (CB) |
+| 56 | Nemanja Vidic (CB) |
+| 57 | Trent Alexander-Arnold (RB) |
+| 58 | Gary Neville (RB) |
+| 59 | Kyle Walker (RB) |
+| 60 | Pablo Zabaleta (RB) |
 
-New players start at 51.
+Players 51-60 were added for the website (defenders and goalkeepers for Build Your Squad). New players start at 61.
+
+Every player also needs Overall_Rating (1-99) and Detailed_Position, matching Position: Goalkeeper=GK, Defender=LB/CB/RB, Midfielder=CM/CAM, Forward=LW/ST/RW. Image_URL = 'images/players/<lastname>.png'.
 
 ## Awards
 
