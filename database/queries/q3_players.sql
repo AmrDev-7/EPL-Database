@@ -11,12 +11,15 @@ USE EPL_DB;
 GO
 
 
--- Q1 (JOIN): Display players of a selected team with their position and age.
+-- Q1 (JOIN): Display players of a selected team with their positions and age.
 
 SELECT
     V.Player_ID,
-    V.Full_Name,
+    V.First_Name,
+    V.Last_Name,
     V.Position,
+    V.Detailed_Position,
+    V.Overall_Rating,
     V.Age,
     T.Team_Name
 FROM dbo.vw_Player_Details AS V
@@ -36,11 +39,10 @@ SELECT
     AVG(Market_Value) AS Average_Market_Value,
     MAX(Market_Value) AS Max_Market_Value
 FROM dbo.Player
-WHERE Market_Value IS NOT NULL
+WHERE Current_Team_ID IS NOT NULL
 GROUP BY Position
 ORDER BY Average_Market_Value DESC;
 GO
-
 
 
 -- Q3 (Subquery): Display players whose goals are above the average goals.

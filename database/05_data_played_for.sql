@@ -133,23 +133,23 @@ GO
 -- Players 51-60 (14 rows)
 -- !! Keep this block commented until players 51-60 exist in 04_data_players.sql,
 -- !! otherwise FK_PlayedFor_Player stops run_all.sql.
--- INSERT INTO Played_For (Player_ID, Team_ID, Start_Date, End_Date,
---                         Matches_Played_With_Team, Goals_With_Team, Assists_With_Team) VALUES
--- (51, 12, '2018-07-19', NULL, 250, 1, 3),            -- Alisson - Liverpool (current) | VERIFY
--- (52, 12, '2017-07-21', NULL, 260, 11, 65),          -- Robertson - Liverpool (current) | VERIFY
--- (53, 14, '2006-01-10', '2014-07-21', 273, 7, 25),   -- Evra - Man Utd | VERIFY
--- (53, 19, '2018-02-07', '2018-06-30', 5, 0, 0),      -- Evra - West Ham
--- (54, 8, '2007-08-07', '2020-06-30', 348, 32, 53),   -- Baines - Everton | VERIFY
--- (55, 13, '2008-08-22', '2019-06-30', 265, 18, 7),   -- Kompany - Man City | VERIFY
--- (56, 14, '2006-01-05', '2014-06-30', 211, 15, 5),   -- Vidic - Man Utd | VERIFY
--- (57, 12, '2016-07-01', '2025-06-01', 254, 18, 64),  -- Alexander-Arnold - Liverpool | VERIFY
--- (58, 14, '1992-07-01', '2011-02-02', 400, 5, 32),   -- Gary Neville - Man Utd | VERIFY
--- (59, 18, '2009-07-22', '2017-07-14', 183, 4, 20),   -- Walker - Tottenham | VERIFY all Walker rows
--- (59, 2, '2011-01-31', '2011-06-30', 15, 1, 2),      -- Walker - Aston Villa (loan)
--- (59, 13, '2017-07-14', '2025-01-24', 228, 3, 14),   -- Walker - Man City
--- (60, 13, '2008-08-31', '2017-07-01', 229, 9, 21),   -- Zabaleta - Man City | VERIFY
--- (60, 19, '2017-07-01', '2020-06-30', 85, 1, 4);     -- Zabaleta - West Ham
--- GO
+ INSERT INTO Played_For (Player_ID, Team_ID, Start_Date, End_Date,
+                         Matches_Played_With_Team, Goals_With_Team, Assists_With_Team) VALUES
+ (51, 12, '2018-07-19', NULL, 250, 1, 3),            -- Alisson - Liverpool (current) | VERIFY
+ (52, 12, '2017-07-21', NULL, 260, 11, 65),          -- Robertson - Liverpool (current) | VERIFY
+ (53, 14, '2006-01-10', '2014-07-21', 273, 7, 25),   -- Evra - Man Utd | VERIFY
+ (53, 19, '2018-02-07', '2018-06-30', 5, 0, 0),      -- Evra - West Ham
+ (54, 8, '2007-08-07', '2020-06-30', 348, 32, 53),   -- Baines - Everton | VERIFY
+ (55, 13, '2008-08-22', '2019-06-30', 265, 18, 7),   -- Kompany - Man City | VERIFY
+ (56, 14, '2006-01-05', '2014-06-30', 211, 15, 5),   -- Vidic - Man Utd | VERIFY
+ (57, 12, '2016-07-01', '2025-06-01', 254, 18, 64),  -- Alexander-Arnold - Liverpool | VERIFY
+ (58, 14, '1992-07-01', '2011-02-02', 400, 5, 32),   -- Gary Neville - Man Utd | VERIFY
+ (59, 18, '2009-07-22', '2017-07-14', 183, 4, 20),   -- Walker - Tottenham | VERIFY all Walker rows
+ (59, 2, '2011-01-31', '2011-06-30', 15, 1, 2),      -- Walker - Aston Villa (loan)
+ (59, 13, '2017-07-14', '2025-01-24', 228, 3, 14),   -- Walker - Man City
+ (60, 13, '2008-08-31', '2017-07-01', 229, 9, 21),   -- Zabaleta - Man City | VERIFY
+ (60, 19, '2017-07-01', '2020-06-30', 85, 1, 4);     -- Zabaleta - West Ham
+ GO
 
 -- ===================== Part B: View =====================
 -- Number_Of_Teams_Played_For (derived attribute of Player) = how many of our clubs
